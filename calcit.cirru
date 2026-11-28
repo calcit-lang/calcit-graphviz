@@ -59,7 +59,7 @@
             if (map? options) (&map:empty? options)
               or (nil? options) (empty? options)
           :examples $ []
-          :schema $ quote $ Fn Options (-> Bool) (:generics Options)
+          :schema $ quote $ Fn Options (-> Bool) (:generics Options) (:open :decode)
         'format-scalar $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn format-scalar (value)
             match value
@@ -102,6 +102,7 @@
           :schema $ quote $ Fn V
             -> $ Option DotScalar
             :generics V
+            :open :decode
         'render-attributes $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-attributes (options assignment separator)
             render-decoded-attributes (decode-attributes options) assignment separator
@@ -121,7 +122,7 @@
           :code $ quote $ defn render-option-lines (options)
             if (nil? options) | $ render-decoded-attributes (read-attributes options) "| = " &newline
           :examples $ []
-          :schema $ quote $ Fn Options (-> String) (:generics Options)
+          :schema $ quote $ Fn Options (-> String) (:generics Options) (:open :decode)
           :tests $ [] $ %{} 'TestEntry (:name |graph-attribute-scalars)
             :code $ quote $ do
               assert= "|rankdir = LR" $ render-option-lines $ {} (:rankdir :LR)
@@ -242,6 +243,7 @@
           :schema $ quote $ Fn T
             -> $ Option DotTree
             :generics T
+            :open :decode
           :tests $ [] $ %{} 'TestEntry (:name |union-tree-shape)
             :code $ quote $ do
               assert=
