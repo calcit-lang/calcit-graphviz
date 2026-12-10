@@ -87,7 +87,10 @@
           :schema $ quote $ Fn String Options (-> String) (:generics Options)
         'read-attributes $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn read-attributes (raw)
-            decode-attributes $ decode-map-as raw $ Map Tag Dynamic
+            map
+              map-entries $ decode-map-as raw $ Map Tag (Option triadica.core/DotScalar)
+              fn (entry)
+                [] (:key entry) (:value entry)
           :examples $ []
           :schema $ quote $ Fn Raw
             -> $ List $ Tuple Tag (Option DotScalar)
