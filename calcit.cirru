@@ -18,6 +18,14 @@
           :code $ quote $ defunion DotScalar String Tag Number Bool Symbol
           :examples $ []
           :schema $ quote UnionDef
+        'absent-value? $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn absent-value? (x)
+            if (nil? x) true $ match
+              try-decode-map-as x $ Option Unit
+              (:ok opt) (.none? opt)
+              (:err _) false
+          :examples $ []
+          :schema $ quote $ Fn T (-> Bool) (:generics T) (:open :decode)
         'arrow $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn arrow (from to options)
             if (empty-options? options)
@@ -97,7 +105,7 @@
             :generics Raw
         'read-scalar $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn read-scalar (value)
-            if (nil? value) None $ match (try-decode-map-as value triadica.core/DotScalar)
+            if (absent-value? value) None $ match (try-decode-map-as value triadica.core/DotScalar)
               (:ok scalar) (Some scalar)
               (:err _)
                 raise "|DOT values must be scalar text, tags, numbers, booleans, symbols or nil"
@@ -123,14 +131,14 @@
             , String String (-> String)
         'render-option-lines $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn render-option-lines (options)
-            if (nil? options) | $ render-decoded-attributes (read-attributes options) "| = " &newline
+            if (absent-value? options) | $ render-decoded-attributes (read-attributes options) "| = " &newline
           :examples $ []
           :schema $ quote $ Fn Options (-> String) (:generics Options) (:open :decode)
           :tests $ [] $ %{} 'TestEntry (:name |graph-attribute-scalars)
             :code $ quote $ do
               assert= "|rankdir = LR" $ render-option-lines $ {} (:rankdir :LR)
               assert= "|label = \"two words\"" $ render-option-lines $ {} (:label "|two words")
-              assert= | $ render-option-lines nil
+              assert= | $ render-option-lines None
               assert= | $ render-option-lines $ {}
               assert= true $ try
                 do
@@ -238,7 +246,7 @@
           :code $ quote $ defn read-tree (raw)
             if (list? raw)
               Some $ map raw $ fn (item)
-                if (nil? item) None $ Some $ decode-map-as item 'DotTree
+                if (triadica.core/absent-value? item) None $ Some $ decode-map-as item 'DotTree
               match (triadica.core/read-scalar raw)
                 (:none) None
                 (:some scalar) (Some scalar)
@@ -251,12 +259,12 @@
             :code $ quote $ do
               assert=
                 Some $ [] (Some |leaf) None
-                read-tree $ [] |leaf nil
+                read-tree $ [] |leaf None
               assert=
                 Some $ [] $ Some
                   [] $ Some |nested
                 read-tree $ [] $ [] |nested
-              assert= None $ read-tree nil
+              assert= None $ read-tree None
             :tags $ #{} :unit
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! () (render-demo!)
