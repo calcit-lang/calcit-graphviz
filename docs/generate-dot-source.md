@@ -28,9 +28,10 @@ Triadica is a pure Calcit source generator: it produces deterministic DOT text b
 ns example.main $ :require $ triadica.core :refer (digraph node arrow)
 
 digraph ({})
-  node |client $ {} $ :label |Client
-  node |server $ {} $ :label |Server
-  arrow |client |server $ {} $ :label |request
+  []
+    node |client $ {} $ :label |Client
+    node |server $ {} $ :label |Server
+    arrow |client |server $ {} $ :label |request
 ```
 
 Use `digraph` for directed graphs and `graph` for undirected graphs. `node` emits a declaration, `arrow` emits a directed connection, and `connect` emits an undirected connection. Options are converted to DOT attribute lists; pass only application-owned labels, identifiers, and attributes, and escape or validate external text before including it in a graph.
