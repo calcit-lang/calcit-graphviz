@@ -89,11 +89,11 @@ jobs:
             import { run_tests } from "./js-out/triadica.test.mjs";
             run_tests();
             const options = procs.parse_cirru_edn("{} (:label |Client)");
-            const dot = core.digraph(null, core.node("client", options), core.arrow("client", "server", null));
+            const dot = core.digraph(null, procs.arrayToList([core.node("client", options), core.arrow("client", "server", null)]));
             if (!dot.includes("label=Client") || !dot.includes("client -> server")) throw new Error("DOT JS mismatch");
             if (core.render_options(procs.parse_cirru_edn("{} (:label nil)")) !== "label=") throw new Error("DOT nil attribute changed");
             const attributes = procs.parse_cirru_edn("{} (:rankdir :LR) (:label \"|two words\")");
-            const graph = core.digraph(attributes, core.node("client", null));
+            const graph = core.digraph(attributes, procs.arrayToList([core.node("client", null)]));
             const rendered = spawnSync("dot", ["-Tsvg"], { input: graph, encoding: "utf8" });
             if (rendered.status !== 0 || !rendered.stdout.includes("<svg")) throw new Error(rendered.stderr || "DOT graph attributes failed");
           '

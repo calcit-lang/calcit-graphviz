@@ -30,14 +30,14 @@
           :code $ quote $ defn arrow (from to options)
             if (empty-options? options)
               str "|  " $ str (wrap from) "| -> " $ wrap to
-              str "|  " $ str-spaced (wrap from) |-> (wrap to) |[ (render-options options) |]
+              str "|  " $ str-spaced $ [] (wrap from) |-> (wrap to) |[ (render-options options) |]
           :examples $ []
           :schema $ quote $ Fn String String Options (-> String) (:generics Options)
         'connect $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn connect (from to options)
             if (empty-options? options)
               str "|  " $ str (wrap from) "| -- " $ wrap to
-              str "|  " $ str-spaced (wrap from) |-- (wrap to) |[ (render-options options) |]
+              str "|  " $ str-spaced $ [] (wrap from) |-- (wrap to) |[ (render-options options) |]
           :examples $ []
           :schema $ quote $ Fn String String Options (-> String) (:generics Options)
         'decode-attributes $ %{} 'CodeEntry (:doc |)
@@ -53,10 +53,10 @@
             -> $ List $ Tuple Tag (Option DotScalar)
             :generics V
         'digraph $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn digraph (options & children)
+          :code $ quote $ defn digraph (options children)
             str &newline "|digraph {" (render-option-lines options) &newline (join-string children &newline) &newline |} &newline
           :examples $ []
-          :schema $ quote $ Fn Options (& String) (-> String) (:generics Options)
+          :schema $ quote $ Fn Options (List String) (-> String) (:generics Options)
         'dot-scalar-text $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dot-scalar-text (value)
             format-scalar $ read-scalar value
@@ -82,10 +82,10 @@
           :examples $ []
           :schema $ quote $ Fn (Option DotScalar) (-> String)
         'graph $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn graph (options & children)
+          :code $ quote $ defn graph (options children)
             str &newline "|graph {" (render-option-lines options) &newline (join-string children &newline) &newline |} &newline
           :examples $ []
-          :schema $ quote $ Fn Options (& String) (-> String) (:generics Options)
+          :schema $ quote $ Fn Options (List String) (-> String) (:generics Options)
         'node $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn node (name options)
             if (empty-options? options)
@@ -155,9 +155,9 @@
               assert= |color=red $ render-options $ {} (:color :red)
               assert= "|label=\"two words\"" $ render-options $ {} (:label "|two words")
         'str-spaced $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn str-spaced (& children) (join-string children "| ")
+          :code $ quote $ defn str-spaced (children) (join-string children "| ")
           :examples $ []
-          :schema $ quote $ Fn (& String) (-> String)
+          :schema $ quote $ Fn (List String) (-> String)
         'wrap $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn wrap (x)
             if (includes? x "| ") (str "|\"" x "|\"") x
@@ -237,8 +237,9 @@
         'make-tree-demo $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn make-tree-demo (vec-tree) (reset! *counter 0) (; println |data vec-tree)
             digraph ({})
-              node |graph $ {} (:ranksep 0.3) (:nodesep 0.25) (:splines :line)
-              make-data-tree (read-tree vec-tree) (gen-counter-id!)
+              []
+                node |graph $ {} (:ranksep 0.3) (:nodesep 0.25) (:splines :line)
+                make-data-tree (read-tree vec-tree) (gen-counter-id!)
           :examples $ []
           :schema $ quote $ Fn T (-> String) (:generics T) (:features :state)
         'read-tree $ %{} 'CodeEntry
@@ -329,7 +330,9 @@
       :defs $ {} $ 'run-tests
         %{} 'CodeEntry (:doc |)
           :code $ quote $ defn run-tests () (println "|%%%% test for lib") (println calcit-filename calcit-dirname)
-            println $ digraph $ {} (:type :graph)
+            println $ digraph
+              {} $ :type :graph
+              []
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
