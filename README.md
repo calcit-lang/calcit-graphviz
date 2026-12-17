@@ -4,7 +4,7 @@
 
 ## 对使用者的影响
 
-当前源码配对 Calcit / `@calcit/procs` **0.66.0-rc.1** 与已发布 `calcit.std` **0.2.79**，需同步工具链并重新生成 JS。
+当前源码配对 Calcit / `@calcit/procs` **0.66.0** 与已发布 `calcit.std` **0.2.83**，需同步工具链并重新生成 JS。
 当前源码尚未发布为新 tag；使用已发布版本时请按对应 tag 的工具链说明配对。
 DOT 节点、边的调用和属性格式沿用原版本；`digraph`、`graph` 与 `str-spaced` 已迁移为显式 `List String` 参数（不再使用 Calcit 0.65.0 移除的用户变长 `& args`）。直接调用 `triadica.main/make-data-tree` 时使用 `Option DotTree`；`make-tree-demo` 继续接收原树数据。
 
@@ -26,7 +26,7 @@ Demo 使用显式三叶分组数据，生成 0 到 9 个叶子的十帧，不把
 
 ## 开发与验收
 
-使用 Node.js 24、Yarn 4.18.0、Graphviz 和配对 Calcit 0.66.0-rc.1。
+使用 Node.js 24、Yarn 4.18.0、Graphviz 和配对 Calcit 0.66.0。
 
 ```sh
 caps --strict --ci
