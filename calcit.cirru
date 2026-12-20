@@ -64,8 +64,7 @@
           :schema $ quote $ Fn V (-> String) (:generics V)
         'empty-options? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn empty-options? (options)
-            if (map? options) (&map:empty? options)
-              or (nil? options) (empty? options)
+            if (map? options) (&map:empty? options) (absent-value? options)
           :examples $ []
           :schema $ quote $ Fn Options (-> Bool) (:generics Options) (:open :decode)
         'format-scalar $ %{} 'CodeEntry (:doc |)
