@@ -1,4 +1,4 @@
 
-{} (:calcit-version |0.69.2)
+{} (:calcit-version |0.75.0)
   :version |0.0.25
-  :dependencies $ {} (|calcit-lang/calcit.std |0.2.84)
+  :dependencies $ {} (|calcit-lang/calcit.std |0.3.0)
