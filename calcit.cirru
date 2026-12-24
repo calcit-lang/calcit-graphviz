@@ -3,9 +3,9 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |triadica
   :entries $ {}
-    :default $ {} (:init-fn 'triadica.main/main!) (:mode :native) (:reload-fn 'triadica.main/reload!) (:target :native)
-      :modules $ [] |calcit.std/
-    :run-tests $ {} (:init-fn 'triadica.test/run-tests) (:mode :native) (:reload-fn 'triadica.test/run-tests) (:target :native)
+    :default $ {} (:init-fn 'triadica.main/main!) (:reload-fn 'triadica.main/reload!) (:target :native)
+      :modules $ []
+    :run-tests $ {} (:init-fn 'triadica.test/run-tests) (:reload-fn 'triadica.test/run-tests) (:target :native)
       :modules $ []
   :files $ {}
     'triadica.core $ %{} 'FileEntry

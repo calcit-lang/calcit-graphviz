@@ -2,6 +2,8 @@
 
 纯 Calcit DOT 源码生成器，Demo 使用系统 Graphviz 渲染 SVG。
 
+在线浏览源码：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-graphviz" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+
 ## 对使用者的影响
 
 当前源码配对 Calcit / `@calcit/procs` **0.66.0** 与已发布 `calcit.std` **0.2.83**，需同步工具链并重新生成 JS。
