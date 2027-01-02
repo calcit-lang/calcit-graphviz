@@ -1,8 +1,8 @@
 
 {} (:schema-version |1)
   :modules $ {} $ |calcit-lang/calcit.std
-    {} (:commit |4989d0ffde4a06e78f73fb35a6d58284043d681b)
+    {} (:commit |ce2e264e89f77f3488ce94ff65f317e24b5d5db8)
       :ref-kind :tag
-      :reference |0.3.0
+      :reference |0.10.1
       :repository |calcit-lang/calcit.std
       :dependencies $ {}
